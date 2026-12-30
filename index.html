@@ -610,4 +610,8 @@ page();if(!location.hash&&!load(DK)&&!load(DD)?.t){$('ini').hidden=false;resto(t
  try{window.claude?.use('assets').then(a=>assets=a).catch(()=>{});db=await window.claude?.use('db');if(!db){clearTimeout(t);return no('Este navegador no deja guardar')}
   db.collection('viajes').onSnapshot(s=>{if(!s.docs.length&&s.metadata?.fromCache)return;clearTimeout(t);const first=!ready;ready=true;RO=s.docs.find(d=>d.id==='misifu')?.data()?.ropa||{};TA=(s.docs.find(d=>d.id==='tarro')?.data()?.notas||[]).filter(x=>x?.id&&x.t);if($('tar').open&&!tnu&&!tva)pinT();L=s.docs.map(d=>({...d.data(),id:d.id})).filter(b=>Number.isFinite(b.lat)&&Number.isFinite(b.lon));draw();if(first){const d=load(DK),b=d?.id&&L.find(b=>b.id===d.id);if(d?.v?.place&&(!d.id||b))open(b||null,'',d.v);else{const q=load(DD),z=q?.t&&L.find(b=>b.id===q.id);if(z)diario(z,q)}}},()=>{clearTimeout(t);no('No puedo abrir tu maleta ahora')})
  }catch{clearTimeout(t);no('No puedo abrir tu maleta ahora')}})();
-}</script></body></html>
+}</script><script>
+/* al abrir (o volver) mira si hay versión nueva y se actualiza sola, sin tocar los datos */
+{const VER_APP="20261230.2";let ult=0;const libre=()=>!document.querySelector('dialog[open]')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||''),mira=async()=>{if(document.hidden||Date.now()-ult<6e4)return;ult=Date.now();try{const t=await(await fetch(location.pathname,{cache:'reload'})).text(),n=/VER_APP="([\d.]+)"/.exec(t)?.[1];if(!n||n<=VER_APP||!libre())return;let ya;try{ya=sessionStorage.getItem('ver')===n;sessionStorage.setItem('ver',n)}catch{ya=true}if(!ya)location.reload()}catch{}};setTimeout(mira,900);document.addEventListener('visibilitychange',mira)}
+</script>
+</body></html>
